@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press kit — Prêts ? Allez !</title>
+<meta name="claude:search" content="Website of Meisatsu Partners and its games studio, featuring the 3D fencing game Prêts ? Allez !. Pages for the studio, the game, a press kit, support and privacy. Deep navy club-heritage look with gold and crimson and a crest emblem.">
+<meta name="description" content="Press kit for Prêts ? Allez !: descriptions, crest, screenshots and contact.">
+<meta name="theme-color" content="#0c1730">
+<link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.kit{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.kit .card p{color:var(--ink)}
+.copy{margin-top:12px;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.logo{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.logo img{width:120px}
+.wc{font-size:13px;color:var(--mute)}
+.slots{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
+.slots div{aspect-ratio:9/16;border:2px dashed color-mix(in srgb,var(--gold) 50%,transparent);border-radius:10px;display:grid;place-content:center;color:var(--mute);font-size:14px;text-align:center;padding:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/crest.svg" alt="" width="34" height="40">Meisatsu Partners</a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="studio.html">The Studio</a><a href="prets-allez.html">Prêts ? Allez !</a><a href="press.html" aria-current=page>Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+
+<section class="band"><div class="wrap">
+<h1>Press kit</h1>
+<hr class="rule">
+<p class="lead">Everything you need to write about Prêts ? Allez !. Contact: <a href="mailto:js@meisatsupartners.com">js@meisatsupartners.com</a></p>
+</div></section>
+<section class="band alt"><div class="wrap kit">
+<div class="card"><h3>Short description <span class="wc">(25 words)</span></h3><p id="d25">Prêts ? Allez ! is a 3D fencing game: foil, épée and sabre with authentic right-of-way rules, plus referee/director training modules for all three weapons.</p><button class="copy" data-t="d25" type="button">Copy</button></div>
+<div class="card"><h3>Long description <span class="wc">(about 100 words)</span></h3><p id="d100">Prêts ? Allez ! is a 3D fencing game for phones from the Studio at Meisatsu Partners in Napa, California. Players fence foil, épée and sabre under authentic right-of-way rules, then take the director's role with referee/director training modules for all three weapons. A full competition runs from the table of 32 to the final, plus online two-player bouts.The game speaks nine languages, with referee calls in French or English, and offers left-handed play and grip and blade choices. It is free to try with foil, and the full game unlocks for $5.99. Ages 9+. No data collected.</p><button class="copy" data-t="d100" type="button">Copy</button></div>
+<div class="card"><h3>Crest</h3><div class="logo"><img src="assets/crest.svg" alt="Studio crest"><p><a href="assets/crest.svg">Crest (SVG)</a><br><span class="wc">PNG versions to follow.</span></p></div></div>
+<div class="card"><h3>Facts</h3><p>Developer: the Studio at Meisatsu Partners · NapaSource · Napa, CA, USA<br>Platforms: Google Play and App Store (coming soon)<br>Price: free to try; full game $5.99; two-player $3.99<br>Languages: 9<br>Ages 9+. No data collected.</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Screenshots</h2>
+<p class="mute">Eight screenshots will appear here.</p>
+<div class="slots"><div>Screenshot 1</div><div>Screenshot 2</div><div>Screenshot 3</div><div>Screenshot 4</div><div>Screenshot 5</div><div>Screenshot 6</div><div>Screenshot 7</div><div>Screenshot 8</div></div>
+</div></section>
+<script>{for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});}</script>
+
+</main>
+<footer><div class="wrap">
+<div><strong>Meisatsu Partners</strong><br>Home of the Studio at Meisatsu Partners.</div>
+<div><strong>Contact</strong><br><a href="mailto:js@meisatsupartners.com">js@meisatsupartners.com</a></div>
+<div><strong>Prêts ? Allez !</strong><br><a href="prets-allez.html">The game</a> · <a href="press.html">Press kit</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></div>
+<div class="credit">the Studio at Meisatsu Partners · NapaSource · Napa, CA, USA</div>
+</div></footer>
+</body>
+</html>

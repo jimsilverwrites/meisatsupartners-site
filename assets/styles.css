@@ -1,0 +1,60 @@
+/*
+VOICE: a fencing club's heritage room — formal, warm, a little ceremonial; short honest copy.
+IDEA: the club crest and the piste — gold rules like piste lines, lamp-red and lamp-green accents.
+PICTURE: an original crest of crossed blades on a shield, and a lit piste scene for the game.
+COLOUR and TYPE: deep navy ground, gold for rules and titles, crimson for actions; Cormorant Garamond headings, Inter body.
+LAYOUT: one column on phones, wide bands on desktop, the same nav and footer on every page.
+*/
+:root{color-scheme:dark;--bg:#0c1730;--bg2:#12224a;--panel:#162a57;--ink:#f3efe4;--mute:#c9c2ae;--gold:#c9a646;--gold2:#e6cf86;--crim:#a3202c;--crim2:#c8323f;--green:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=light] body{--bg:#f6f1e4;--bg2:#ece4cf;--panel:#fffaf0;--ink:#13203f;--mute:#4a4f60;--gold:#8f6d12;--gold2:#7a5c0c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6.5vw,64px);color:var(--gold2)}
+h2{font-size:clamp(30px,4.2vw,42px);color:var(--gold2)}
+h3{font-size:24px;color:var(--ink)}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--gold2);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.band.alt{background:var(--bg2)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--ink)}
+.mute{color:var(--mute)}
+.rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent);border:0;margin:0 0 22px;max-width:220px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600;margin-right:auto}
+.brand svg{width:34px;height:40px;flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-size:15px}
+.nav a:hover{background:var(--panel)}
+.nav a[aria-current=page]{color:var(--gold2);box-shadow:inset 0 -2px 0 var(--gold)}
+@media(max-width:760px){.top .wrap{padding:8px 14px}.nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -6px}.nav a{flex:none;padding:10px 9px}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:8px;font:600 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border:2px solid var(--gold);color:var(--ink);background:transparent}
+.btn.primary{background:var(--crim);border-color:var(--crim);color:#fff}
+.btn.primary:hover{background:var(--crim2);border-color:var(--crim2)}
+.btn.soon{border-style:dashed;color:var(--mute);cursor:default}
+.btn.soon small{font-weight:400;font-size:13px}
+
+/* cards */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:12px;padding:20px 20px 16px}
+.card p{margin:0;color:var(--mute)}
+.card h3{margin-bottom:.3em}
+
+/* footer */
+footer{background:#081127;color:#d9d2bd;padding:34px max(5vw,18px);font-size:15px}
+:root[data-theme=light] footer{background:#13203f}
+footer .wrap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+footer a{color:#e6cf86}
+footer .credit{grid-column:1/-1;border-top:1px solid #c9a64655;padding-top:16px;color:#b9b19c;font-size:14px}

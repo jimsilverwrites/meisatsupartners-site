@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Crest of the Studio at Meisatsu Partners: crossed blades on a navy shield">
+  <defs>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3166"/><stop offset="1" stop-color="#0c1730"/></linearGradient>
+    <clipPath id="cl"><path d="M60 6 L110 19 V62 C110 97 87 120 60 133 C33 120 10 97 10 62 V19 Z"/></clipPath>
+  </defs>
+  <path d="M60 4 L112 18 V62 C112 98 88 122 60 136 C32 122 8 98 8 62 V18 Z" fill="url(#sh)" stroke="#c9a646" stroke-width="4"/>
+  <g clip-path="url(#cl)">
+    <path d="M0 0 H120 V40 H0 Z" fill="#a3202c"/>
+    <path d="M0 40 H120" stroke="#c9a646" stroke-width="2"/>
+  </g>
+  <path d="M60 15 l3.2 7 7.6.7-5.8 5 1.8 7.4L60 31.2l-6.8 3.9 1.8-7.4-5.8-5 7.6-.7z" fill="#e6cf86"/>
+  <g stroke="#e6cf86" stroke-linecap="round">
+    <path d="M33 108 L90 48" stroke-width="3"/>
+    <path d="M87 108 L30 48" stroke-width="3"/>
+    <path d="M27 114 L33 108 M93 114 L87 108" stroke-width="5"/>
+  </g>
+  <g fill="#c9a646">
+    <ellipse cx="37" cy="104" rx="7" ry="3.4" transform="rotate(-47 37 104)"/>
+    <ellipse cx="83" cy="104" rx="7" ry="3.4" transform="rotate(47 83 104)"/>
+    <circle cx="25.5" cy="115.5" r="3"/><circle cx="94.5" cy="115.5" r="3"/>
+  </g>
+  <path d="M60 6 L110 19 V62 C110 97 87 120 60 133 C33 120 10 97 10 62 V19 Z" fill="none" stroke="#c9a646" stroke-opacity=".45" stroke-width="1" transform="translate(6 7) scale(.9)"/>
+</svg>
