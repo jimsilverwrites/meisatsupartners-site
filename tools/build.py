@@ -7,7 +7,7 @@ EMAIL = "js@meisatsupartners.com"
 CREDIT = "the Studio at Meisatsu Partners · NapaSource · Napa, CA, USA"
 
 NAV = [("index.html", "Home"), ("studio.html", "The Studio"), ("prets-allez.html", "Prêts ? Allez !"),
-       ("press.html", "Press kit"), ("support.html", "Support"), ("privacy.html", "Privacy")]
+       ("cruvantage.html", "CruVantage"), ("press.html", "Press kit"), ("support.html", "Support"), ("privacy.html", "Privacy")]
 
 def page(fname, title, desc, body, extra_css=""):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
@@ -37,6 +37,7 @@ def page(fname, title, desc, body, extra_css=""):
 <footer><div class="wrap">
 <div><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners" width="210" height="30" style="margin-bottom:10px">Home of the Studio at Meisatsu Partners.</div>
 <div><strong>Contact</strong><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div><strong>CruVantage</strong><br><a href="cruvantage.html">About CruVantage</a> · <a href="https://www.cruvantage.com">cruvantage.com</a></div>
 <div><strong>Prêts ? Allez !</strong><br><a href="prets-allez.html">The game</a> · <a href="press.html">Press kit</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></div>
 <div class="credit">{CREDIT}</div>
 </div></footer>
@@ -77,7 +78,14 @@ home_css = """
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:14px;overflow:hidden}
 .feature .txt{padding:clamp(22px,3vw,40px)}
 .feature .scene{width:100%;height:100%;display:block;min-height:260px}
+.feature .fg{width:100%;height:auto;display:block;align-self:center}
 .tag{display:inline-block;color:var(--crim2);font-weight:600;font-size:14px;margin-bottom:8px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;background:#0a1b33;border:1px solid #10a7b5;border-radius:14px;padding:clamp(22px,3.5vw,44px)}
+.cv .tag{color:#3cc6d3}
+.cv .promise{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3.4vw,36px);color:#f3efe4;line-height:1.15;margin:0 0 12px}
+.cv .btn.teal{background:#0e8f9c;border-color:#0e8f9c;color:#fff}
+.cv .btn.teal:hover{background:#10a7b5;border-color:#10a7b5}
+@media(max-width:760px){.cv{grid-template-columns:1fr}}
 @media(max-width:760px){.hero,.feature{grid-template-columns:1fr}.hero .crest{order:-1;width:170px}}
 """
 home = f"""
@@ -100,11 +108,23 @@ home = f"""
 <p class="mute">Coming soon to Google Play and the App Store.</p>
 <div class="btns"><a class="btn primary" href="prets-allez.html">See the game</a></div>
 </div>
-<img class="scene" src="assets/shots/feature-graphic.jpg" width="1024" height="500" alt="Prêts ? Allez ! feature graphic: Referee Training, all three weapons — foil, épée, sabre" loading="lazy" style="object-fit:cover">
+<img class="fg" src="assets/shots/feature-graphic.jpg" width="1024" height="500" alt="Prêts ? Allez ! feature graphic: Referee Training, all three weapons — foil, épée, sabre" loading="lazy">
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band" id="cruvantage"><div class="wrap">
+<div class="cv">
+<div><img src="assets/cruvantage-logo-reversed.png" alt="CruVantage Winery Intelligence" width="1000" height="190" style="width:min(100%,460px)"></div>
+<div>
+<span class="tag">Also from Meisatsu Partners</span>
+<p class="promise">Know where you stand. See what comes next.</p>
+<p>CruVantage turns winery accounting and operating information into clearer costs, stronger forecasts and better decisions.</p>
+<div class="btns"><a class="btn teal" href="cruvantage.html">Learn about CruVantage</a><a class="btn" href="https://www.cruvantage.com">Visit cruvantage.com</a></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
 <h2>Get in touch</h2>
 <p>Questions, press or partnerships: write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <div class="btns"><a class="btn primary" href="mailto:{EMAIL}">Email us</a></div>
@@ -250,6 +270,66 @@ document.getElementById('next').addEventListener('click',()=>g.scrollBy({{left:s
 g.addEventListener('keydown',e=>{{if(e.key==='ArrowRight')g.scrollBy({{left:step()}});if(e.key==='ArrowLeft')g.scrollBy({{left:-step()}})}});}}</script>
 """
 
+# ---------- CRUVANTAGE (copy from Jim's CruVantage brand sheet and homepage draft) ----------
+CV_MODULES = [
+    ("CAIT", "Cost Accounting Intelligence", "True bottle cost, with the TICE tax engine and audit-ready workpapers."),
+    ("TICE", "Tax Intelligence", "Federal and California excise, filing-ready and reconciled."),
+    ("WANDA", "Winery Durability Assessment", "Where you stand, scored across ten dimensions."),
+    ("EVE", "Enterprise Value Engine", "A living 10-year model of what your winery is worth."),
+    ("LUNA", "Lender Bridge", "Board- and lender-ready packages, interpreted and generated for you."),
+    ("VOX", "Your Virtual Board of Directors", "Eight specialists that deliberate above every module."),
+]
+cv_mod_html = "".join(f'<div class="card cvm"><span class="code">{c}</span><h3>{n}</h3><p>{d}</p></div>' for c, n, d in CV_MODULES)
+cv_who = ["Owners", "CEOs", "General Managers", "Controllers", "CFOs", "Boards", "Lenders", "Investors", "CPAs"]
+cv_css = """
+.cvhero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.cvhero .promise{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:1.05;color:#f3efe4;margin:18px 0 14px;text-wrap:balance}
+.cvhero .mark{justify-self:center;width:min(100%,260px)}
+.teal-rule{height:2px;background:linear-gradient(90deg,#10a7b5,transparent);border:0;margin:0 0 22px;max-width:220px}
+.cvm{border-color:#10a7b555}
+.cvm .code{display:inline-block;font:600 13px/1 Inter,sans-serif;color:#0a1b33;background:#3cc6d3;border-radius:6px;padding:5px 8px;margin-bottom:10px}
+.who{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.who li{border:1px solid #10a7b5;border-radius:999px;padding:8px 16px;font-weight:600}
+.btn.teal{background:#0e8f9c;border-color:#0e8f9c;color:#fff}.btn.teal:hover{background:#10a7b5;border-color:#10a7b5}
+.diff{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.2;color:#f3efe4;max-width:30ch}
+@media(max-width:760px){.cvhero{grid-template-columns:1fr}.cvhero .mark{order:-1;width:140px}}
+"""
+cruvantage = f"""
+<section class="band"><div class="wrap cvhero">
+<div>
+<img src="assets/cruvantage-logo-reversed.png" alt="CruVantage Winery Intelligence" width="1000" height="190" style="width:min(100%,520px)">
+<p class="promise">Know where you stand. See what comes next.</p>
+<p class="lead">CruVantage turns winery accounting and operating information into clearer costs, stronger forecasts and better decisions.</p>
+<div class="btns"><a class="btn teal" href="https://www.cruvantage.com">Visit cruvantage.com</a><a class="btn" href="mailto:{EMAIL}?subject=CruVantage">Ask about CruVantage</a></div>
+</div>
+<img class="mark" src="assets/cruvantage-mark-reversed.png" alt="" width="294" height="294">
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<p class="diff">Accounting software records what happened. CruVantage helps you understand why — and what happens next.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The CruVantage Suite</h2>
+<hr class="teal-rule">
+<p>Six connected products. One source of truth.</p>
+<div class="grid">{cv_mod_html}</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Who it's for</h2>
+<hr class="teal-rule">
+<ul class="who">{"".join(f"<li>{w}</li>" for w in cv_who)}</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Built from experience</h2>
+<hr class="teal-rule">
+<p class="lead">CruVantage is a winery-intelligence platform developed by Meisatsu, founded by wine-industry and financial professionals Jim Silver and Chris McDonald. It was built inside the wine industry, not adapted from another one.</p>
+<div class="btns"><a class="btn teal" href="https://www.cruvantage.com">Visit cruvantage.com</a></div>
+</div></section>
+"""
+
 # ---------- PRESS ----------
 D25 = "Prêts ? Allez ! is a 3D fencing game: foil, épée and sabre with authentic right-of-way rules, plus referee/director training modules for all three weapons."
 D100 = ("Prêts ? Allez ! is a 3D fencing game for phones from the Studio at Meisatsu Partners in Napa, California. "
@@ -352,6 +432,7 @@ PAGES = [
     ("index.html", "Meisatsu Partners", "Meisatsu Partners, home of the Studio at Meisatsu Partners in Napa, California.", home, home_css),
     ("studio.html", "The Studio at Meisatsu Partners", "The Studio at Meisatsu Partners makes games and apps in Napa, California.", studio, studio_css),
     ("prets-allez.html", "Prêts ? Allez ! — 3D fencing game", "A 3D fencing game: foil, épée and sabre, with referee/director training modules for all three weapons.", game, game_css),
+    ("cruvantage.html", "CruVantage — Winery Intelligence", "CruVantage turns winery accounting and operating information into clearer costs, stronger forecasts and better decisions.", cruvantage, cv_css),
     ("press.html", "Press kit — Prêts ? Allez !", "Press kit for Prêts ? Allez !: descriptions, crest, screenshots and contact.", press, press_css),
     ("support.html", "Support — Prêts ? Allez !", "Support and frequently asked questions for Prêts ? Allez !.", support, support_css),
     ("privacy.html", "Privacy Policy — Prêts ? Allez !", "Privacy policy for Prêts ? Allez !.", privacy, privacy_css),

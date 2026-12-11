@@ -17,14 +17,21 @@
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:14px;overflow:hidden}
 .feature .txt{padding:clamp(22px,3vw,40px)}
 .feature .scene{width:100%;height:100%;display:block;min-height:260px}
+.feature .fg{width:100%;height:auto;display:block;align-self:center}
 .tag{display:inline-block;color:var(--crim2);font-weight:600;font-size:14px;margin-bottom:8px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;background:#0a1b33;border:1px solid #10a7b5;border-radius:14px;padding:clamp(22px,3.5vw,44px)}
+.cv .tag{color:#3cc6d3}
+.cv .promise{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3.4vw,36px);color:#f3efe4;line-height:1.15;margin:0 0 12px}
+.cv .btn.teal{background:#0e8f9c;border-color:#0e8f9c;color:#fff}
+.cv .btn.teal:hover{background:#10a7b5;border-color:#10a7b5}
+@media(max-width:760px){.cv{grid-template-columns:1fr}}
 @media(max-width:760px){.hero,.feature{grid-template-columns:1fr}.hero .crest{order:-1;width:170px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners" width="196" height="28"></a>
-<nav class="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="studio.html">The Studio</a><a href="prets-allez.html">Prêts ? Allez !</a><a href="press.html">Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<nav class="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="studio.html">The Studio</a><a href="prets-allez.html">Prêts ? Allez !</a><a href="cruvantage.html">CruVantage</a><a href="press.html">Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
 </div></header>
 <main>
 
@@ -47,11 +54,23 @@
 <p class="mute">Coming soon to Google Play and the App Store.</p>
 <div class="btns"><a class="btn primary" href="prets-allez.html">See the game</a></div>
 </div>
-<img class="scene" src="assets/shots/feature-graphic.jpg" width="1024" height="500" alt="Prêts ? Allez ! feature graphic: Referee Training, all three weapons — foil, épée, sabre" loading="lazy" style="object-fit:cover">
+<img class="fg" src="assets/shots/feature-graphic.jpg" width="1024" height="500" alt="Prêts ? Allez ! feature graphic: Referee Training, all three weapons — foil, épée, sabre" loading="lazy">
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band" id="cruvantage"><div class="wrap">
+<div class="cv">
+<div><img src="assets/cruvantage-logo-reversed.png" alt="CruVantage Winery Intelligence" width="1000" height="190" style="width:min(100%,460px)"></div>
+<div>
+<span class="tag">Also from Meisatsu Partners</span>
+<p class="promise">Know where you stand. See what comes next.</p>
+<p>CruVantage turns winery accounting and operating information into clearer costs, stronger forecasts and better decisions.</p>
+<div class="btns"><a class="btn teal" href="cruvantage.html">Learn about CruVantage</a><a class="btn" href="https://www.cruvantage.com">Visit cruvantage.com</a></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
 <h2>Get in touch</h2>
 <p>Questions, press or partnerships: write to <a href="mailto:js@meisatsupartners.com">js@meisatsupartners.com</a>.</p>
 <div class="btns"><a class="btn primary" href="mailto:js@meisatsupartners.com">Email us</a></div>
@@ -61,6 +80,7 @@
 <footer><div class="wrap">
 <div><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners" width="210" height="30" style="margin-bottom:10px">Home of the Studio at Meisatsu Partners.</div>
 <div><strong>Contact</strong><br><a href="mailto:js@meisatsupartners.com">js@meisatsupartners.com</a></div>
+<div><strong>CruVantage</strong><br><a href="cruvantage.html">About CruVantage</a> · <a href="https://www.cruvantage.com">cruvantage.com</a></div>
 <div><strong>Prêts ? Allez !</strong><br><a href="prets-allez.html">The game</a> · <a href="press.html">Press kit</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></div>
 <div class="credit">the Studio at Meisatsu Partners · NapaSource · Napa, CA, USA</div>
 </div></footer>
