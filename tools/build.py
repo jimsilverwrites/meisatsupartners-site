@@ -20,7 +20,7 @@ def page(fname, title, desc, body, extra_css=""):
 <meta name="claude:search" content="Website of Meisatsu Partners and its games studio, featuring the 3D fencing game Prêts ? Allez !. Pages for the studio, the game, a press kit, support and privacy. Deep navy club-heritage look with gold and crimson and a crest emblem.">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0c1730">
-<link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+<link rel="icon" href="assets/meisatsu-mark.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
@@ -28,14 +28,14 @@ def page(fname, title, desc, body, extra_css=""):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><img src="assets/crest.svg" alt="" width="34" height="40">Meisatsu Partners</a>
+<a class="brand" href="index.html"><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners" width="196" height="28"></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer><div class="wrap">
-<div><strong>Meisatsu Partners</strong><br>Home of the Studio at Meisatsu Partners.</div>
+<div><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners" width="210" height="30" style="margin-bottom:10px">Home of the Studio at Meisatsu Partners.</div>
 <div><strong>Contact</strong><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><strong>Prêts ? Allez !</strong><br><a href="prets-allez.html">The game</a> · <a href="press.html">Press kit</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></div>
 <div class="credit">{CREDIT}</div>
@@ -73,7 +73,7 @@ PISTE = """<svg class="scene" viewBox="0 0 640 440" role="img" aria-label="Illus
 # ---------- HOME ----------
 home_css = """
 .hero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
-.hero .crest{justify-self:center;width:min(100%,300px);filter:drop-shadow(0 18px 30px #0008)}
+.hero .crest{justify-self:center;width:min(100%,300px)}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:14px;overflow:hidden}
 .feature .txt{padding:clamp(22px,3vw,40px)}
 .feature .scene{width:100%;height:100%;display:block;min-height:260px}
@@ -88,7 +88,7 @@ home = f"""
 <p class="lead">Meisatsu Partners is the home of the Studio at Meisatsu Partners, where we design and build games and apps. Our first title is Prêts ? Allez !, a 3D fencing game.</p>
 <div class="btns"><a class="btn primary" href="studio.html">Visit the Studio</a><a class="btn" href="mailto:{EMAIL}">Contact us</a></div>
 </div>
-<div class="crest">{CREST}</div>
+<div class="crest"><img src="assets/meisatsu-mark-reversed.png" alt="Meisatsu Partners mark" width="300" height="300"></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -266,7 +266,8 @@ press = f"""
 <section class="band alt"><div class="wrap kit">
 <div class="card"><h3>Short description <span class="wc">(25 words)</span></h3><p id="d25">{D25}</p><button class="copy" data-t="d25" type="button">Copy</button></div>
 <div class="card"><h3>Long description <span class="wc">(about 100 words)</span></h3><p id="d100">{D100}</p><button class="copy" data-t="d100" type="button">Copy</button></div>
-<div class="card"><h3>Crest</h3><div class="logo"><img src="assets/crest.svg" alt="Studio crest"><p><a href="assets/crest.svg">Crest (SVG)</a><br><span class="wc">PNG versions to follow.</span></p></div></div>
+<div class="card"><h3>Meisatsu Partners logo</h3><div class="logo" style="flex-direction:column;align-items:flex-start"><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners logo" style="width:min(100%,280px)"><p><a href="assets/meisatsu-partners-logo.png">Logo, navy (PNG)</a> · <a href="assets/meisatsu-partners-logo-reversed.png">Logo, white (PNG)</a> · <a href="assets/meisatsu-mark.png">Mark only (PNG)</a></p></div></div>
+<div class="card"><h3>Studio crest</h3><div class="logo"><img src="assets/crest.svg" alt="Studio crest"><p><a href="assets/crest.svg">Crest (SVG)</a><br><span class="wc">PNG versions to follow.</span></p></div></div>
 <div class="card"><h3>Facts</h3><p>Developer: {CREDIT}<br>Platforms: Google Play and App Store (coming soon)<br>Price: free to try; full game $5.99; two-player $3.99<br>Languages: 9<br>Ages 9+. No data collected.</p></div>
 </div></section>
 <section class="band"><div class="wrap">

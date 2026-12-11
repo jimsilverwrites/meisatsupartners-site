@@ -31,7 +31,7 @@ img{max-width:100%;height:auto;display:block}
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
 .top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,18px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600;margin-right:auto}
-.brand svg{width:34px;height:40px;flex:none}
+.brand img{height:28px;width:auto;flex:none;display:block}
 .nav{display:flex;flex-wrap:wrap;gap:2px 4px}
 .nav a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-size:15px}
 .nav a:hover{background:var(--panel)}
