@@ -6,8 +6,8 @@ OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site")
 EMAIL = "js@meisatsupartners.com"
 CREDIT = "the Studio at Meisatsu Partners · NapaSource · Napa, CA, USA"
 
-NAV = [("index.html", "Home"), ("studio.html", "The Studio"), ("prets-allez.html", "Prêts ? Allez !"),
-       ("cruvantage.html", "CruVantage"), ("press.html", "Press kit"), ("support.html", "Support"), ("privacy.html", "Privacy")]
+NAV = [("index.html", "Home"), ("studio.html", "The Studio"), ("cruvantage.html", "CruVantage"),
+       ("prets-allez.html", "Prêts ? Allez !"), ("press.html", "Press kit"), ("support.html", "Support"), ("privacy.html", "Privacy")]
 
 def page(fname, title, desc, body, extra_css=""):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
@@ -99,7 +99,19 @@ home = f"""
 <div class="crest"><img src="assets/meisatsu-mark-reversed.png" alt="Meisatsu Partners mark" width="300" height="300"></div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band alt" id="cruvantage"><div class="wrap">
+<div class="cv">
+<div><img src="assets/cruvantage-logo-reversed.png" alt="CruVantage Winery Intelligence" width="1000" height="190" style="width:min(100%,460px)"></div>
+<div>
+<span class="tag">From Meisatsu Partners</span>
+<p class="promise">Know where you stand. See what comes next.</p>
+<p>CruVantage turns winery accounting and operating information into clearer costs, stronger forecasts and better decisions.</p>
+<div class="btns"><a class="btn teal" href="cruvantage.html">Learn about CruVantage</a><a class="btn" href="https://www.cruvantage.com">Visit cruvantage.com</a></div>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
 <div class="feature">
 <div class="txt">
 <span class="tag">From the Studio</span>
@@ -109,18 +121,6 @@ home = f"""
 <div class="btns"><a class="btn primary" href="prets-allez.html">See the game</a></div>
 </div>
 <img class="fg" src="assets/shots/feature-graphic.jpg" width="1024" height="500" alt="Prêts ? Allez ! feature graphic: Referee Training, all three weapons — foil, épée, sabre" loading="lazy">
-</div>
-</div></section>
-
-<section class="band" id="cruvantage"><div class="wrap">
-<div class="cv">
-<div><img src="assets/cruvantage-logo-reversed.png" alt="CruVantage Winery Intelligence" width="1000" height="190" style="width:min(100%,460px)"></div>
-<div>
-<span class="tag">Also from Meisatsu Partners</span>
-<p class="promise">Know where you stand. See what comes next.</p>
-<p>CruVantage turns winery accounting and operating information into clearer costs, stronger forecasts and better decisions.</p>
-<div class="btns"><a class="btn teal" href="cruvantage.html">Learn about CruVantage</a><a class="btn" href="https://www.cruvantage.com">Visit cruvantage.com</a></div>
-</div>
 </div>
 </div></section>
 
