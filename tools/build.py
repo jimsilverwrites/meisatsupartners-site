@@ -100,7 +100,7 @@ home = f"""
 <p class="mute">Coming soon to Google Play and the App Store.</p>
 <div class="btns"><a class="btn primary" href="prets-allez.html">See the game</a></div>
 </div>
-{PISTE}
+<img class="scene" src="assets/shots/feature-graphic.jpg" width="1024" height="500" alt="Prêts ? Allez ! feature graphic: Referee Training, all three weapons — foil, épée, sabre" loading="lazy" style="object-fit:cover">
 </div>
 </div></section>
 
@@ -132,7 +132,7 @@ studio = f"""
 </div></section>
 
 <section class="band alt"><div class="wrap feature-row">
-{PISTE}
+<img class="scene" src="assets/shots/title-1600.jpg" srcset="assets/shots/title-800.jpg 800w, assets/shots/title-1600.jpg 1600w" sizes="(max-width: 760px) 92vw, 600px" width="1600" height="736" alt="Prêts ? Allez ! title screen" loading="lazy">
 <div>
 <h2>First title: Prêts ? Allez !</h2>
 <p>A 3D fencing game: foil, épée and sabre, with referee/director training modules for all three weapons.</p>
@@ -141,6 +141,20 @@ studio = f"""
 </div>
 </div></section>
 """
+
+# ---------- SCREENSHOTS (from Jim's En Garde V4 folder) ----------
+SHOTS = [
+    ("title", "Title screen", "Prêts ? Allez ! title screen with the Referee Training Modules button and the language choices"),
+    ("referee-training", "Referee training", "Referee training: the director picks the right call from four answers"),
+    ("foil", "Foil bout", "A foil bout in a sunlit fencing hall, with the score and touch controls"),
+    ("epee", "Épée bout", "An épée bout on a lit piste in a wood-panelled hall"),
+    ("sabre", "Sabre bout", "A sabre bout with the referee between the two fencers"),
+    ("video-review", "Video review", "Video review: the coach explains the action and the referee gives the call"),
+    ("replay", "Slow-motion replay", "Slow-motion replay showing the right-of-way timeline and fencing distance"),
+]
+def shot_img(k, alt, sizes="(max-width: 760px) 92vw, 560px", eager=False):
+    return (f'<img src="assets/shots/{k}-1600.jpg" srcset="assets/shots/{k}-800.jpg 800w, assets/shots/{k}-1600.jpg 1600w" '
+            f'sizes="{sizes}" width="1600" height="736" alt="{alt}"{"" if eager else " loading=\"lazy\""} decoding="async">')
 
 # ---------- GAME ----------
 features = [
@@ -153,8 +167,7 @@ features = [
     ("Grip and blade choices", "Choose your grip and blade in foil and épée."),
 ]
 feat_html = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in features)
-shots = ["Foil bout", "Épée flèche", "Sabre exchange", "Referee training", "Competition bracket", "Two-player match"]
-shot_html = "".join(f'<figure class="shot"><div class="ph" role="img" aria-label="Placeholder for {s} screenshot">{s}<br><small>Screenshot coming</small></div><figcaption>{s}</figcaption></figure>' for s in shots)
+shot_html = "".join(f'<figure class="shot">{shot_img(k, alt)}<figcaption>{cap}</figcaption></figure>' for k, cap, alt in SHOTS)
 
 game_css = """
 .ghero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
@@ -169,9 +182,8 @@ game_css = """
 .price .amt{font:700 40px/1 "Cormorant Garamond",serif;color:var(--gold2);margin:4px 0 10px;white-space:nowrap}
 .price p{margin:0;color:var(--mute)}
 .gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.shot{flex:0 0 min(78%,300px);scroll-snap-align:start;margin:0}
-.shot .ph{aspect-ratio:9/16;max-height:440px;width:100%;border:2px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:14px;display:grid;place-content:center;text-align:center;color:var(--mute);background:var(--panel);font-weight:600;padding:12px}
-.shot .ph small{font-weight:400}
+.shot{flex:0 0 min(88%,560px);scroll-snap-align:start;margin:0}
+.shot img{width:100%;height:auto;aspect-ratio:2868/1320;object-fit:cover;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:var(--panel)}
 .shot figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .gnav{display:flex;gap:10px;margin-top:8px}
 .gnav button{min-width:48px;min-height:44px;border-radius:8px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
@@ -192,7 +204,7 @@ game = f"""
 <span class="btn soon" aria-disabled="true">App Store <small>Coming soon</small></span>
 </div>
 </div>
-{PISTE}
+<img class="scene" src="assets/shots/foil-1600.jpg" srcset="assets/shots/foil-800.jpg 800w, assets/shots/foil-1600.jpg 1600w" sizes="(max-width: 760px) 92vw, 600px" width="1600" height="736" alt="Prêts ? Allez ! gameplay: a foil bout in a sunlit fencing hall" decoding="async">
 </div></section>
 
 <section class="band alt" id="features"><div class="wrap">
@@ -243,7 +255,7 @@ D25 = "Prêts ? Allez ! is a 3D fencing game: foil, épée and sabre with authen
 D100 = ("Prêts ? Allez ! is a 3D fencing game for phones from the Studio at Meisatsu Partners in Napa, California. "
         "Players fence foil, épée and sabre under authentic right-of-way rules, then take the director's role with "
         "referee/director training modules for all three weapons. A full competition runs from the table of 32 to the final, "
-        "plus online two-player bouts.The game speaks nine languages, with referee calls in French or English, "
+        "plus online two-player bouts. The game speaks nine languages, with referee calls in French or English, "
         "and offers left-handed play and grip and blade choices. It is free to try with foil, and the full game unlocks for $5.99. "
         "Ages 9+. No data collected.")
 press_css = """
@@ -253,10 +265,11 @@ press_css = """
 .logo{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .logo img{width:120px}
 .wc{font-size:13px;color:var(--mute)}
-.slots{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
-.slots div{aspect-ratio:9/16;border:2px dashed color-mix(in srgb,var(--gold) 50%,transparent);border-radius:10px;display:grid;place-content:center;color:var(--mute);font-size:14px;text-align:center;padding:6px}
+.slots{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.slots figure{margin:0}.slots img{width:100%;height:auto;border-radius:10px;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.slots figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 """
-slots = "".join(f"<div>Screenshot {i}</div>" for i in range(1, 9))
+slots = "".join(f'<figure>{shot_img(k, alt, sizes="(max-width: 600px) 92vw, 380px")}<figcaption>{cap} · <a href="assets/shots/{k}-full.jpg">full size</a></figcaption></figure>' for k, cap, alt in SHOTS)
 press = f"""
 <section class="band"><div class="wrap">
 <h1>Press kit</h1>
@@ -267,12 +280,13 @@ press = f"""
 <div class="card"><h3>Short description <span class="wc">(25 words)</span></h3><p id="d25">{D25}</p><button class="copy" data-t="d25" type="button">Copy</button></div>
 <div class="card"><h3>Long description <span class="wc">(about 100 words)</span></h3><p id="d100">{D100}</p><button class="copy" data-t="d100" type="button">Copy</button></div>
 <div class="card"><h3>Meisatsu Partners logo</h3><div class="logo" style="flex-direction:column;align-items:flex-start"><img src="assets/meisatsu-partners-logo-reversed.png" alt="Meisatsu Partners logo" style="width:min(100%,280px)"><p><a href="assets/meisatsu-partners-logo.png">Logo, navy (PNG)</a> · <a href="assets/meisatsu-partners-logo-reversed.png">Logo, white (PNG)</a> · <a href="assets/meisatsu-mark.png">Mark only (PNG)</a></p></div></div>
-<div class="card"><h3>Studio crest</h3><div class="logo"><img src="assets/crest.svg" alt="Studio crest"><p><a href="assets/crest.svg">Crest (SVG)</a><br><span class="wc">PNG versions to follow.</span></p></div></div>
+<div class="card"><h3>Studio crest</h3><div class="logo"><img src="assets/crest.svg" alt="Studio crest"><p><a href="assets/crest.svg">Crest (SVG)</a></p></div></div>
+<div class="card"><h3>Game icon and feature graphic</h3><div class="logo"><img src="assets/shots/game-icon.png" alt="Prêts ? Allez ! game icon" style="width:96px;border-radius:18px"><p><a href="assets/shots/game-icon.png">Game icon (PNG, 512 px)</a><br><a href="assets/shots/feature-graphic.jpg">Feature graphic (1024 × 500)</a></p></div></div>
 <div class="card"><h3>Facts</h3><p>Developer: {CREDIT}<br>Platforms: Google Play and App Store (coming soon)<br>Price: free to try; full game $5.99; two-player $3.99<br>Languages: 9<br>Ages 9+. No data collected.</p></div>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Screenshots</h2>
-<p class="mute">Eight screenshots will appear here.</p>
+<p class="mute">Seven screenshots from the game, 2868 × 1320. Click "full size" to download.</p>
 <div class="slots">{slots}</div>
 </div></section>
 <script>{{for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent);b.textContent='Copied'}}catch(e){{b.textContent='Select the text to copy'}}}});}}</script>
